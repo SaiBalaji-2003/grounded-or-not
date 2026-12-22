@@ -126,7 +126,10 @@ for (const [name, answer] of Object.entries(examples)) {
 }
 ref.oninput = () => { deselect(); buildFacts(); resetReport() }
 input.oninput = () => { deselect(); resetReport() }
-$("#run").onclick = render
+$("#run").onclick = () => {
+  render()
+  if (matchMedia("(max-width: 880px)").matches) output.scrollIntoView({block:"start"})
+}
 $("#clear").onclick = () => {
   ref.value = input.value = ""
   ref.oninput()

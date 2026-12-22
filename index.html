@@ -4,15 +4,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grounded or not? · Policy review</title>
 <link rel="stylesheet" href="style.css">
-<header><div><strong><i>✓</i> Grounded or not?</strong><a href="https://github.com/SaiBalaji-2003/grounded-or-not">View source ↗</a></div></header>
+<header><div><strong><svg width="31" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 17l9 9L29 8"/><path stroke="#539aff" d="M3 8l9 9L24 5"/></svg>Grounded<span>.</span></strong><a href="https://github.com/SaiBalaji-2003/grounded-or-not">GitHub &nbsp; ↗</a></div></header>
 <main>
-<p class="eyebrow">SUPPORT QUALITY / POLICY REVIEW</p>
-<h1>Check an AI answer</h1>
-<p>Find unsupported claims and missing requirements. Your text stays in this browser.</p>
-<nav aria-label="Load an example"><strong>Try a case</strong></nav>
+<div class="hero">
+<canvas aria-hidden="true"></canvas>
+<div class="eyebrow">AI ANSWER REVIEW</div>
+<h1>Grounded <span>or not?</span></h1>
+<p>Compare an AI answer with your policy, claim by claim.</p>
+</div>
+<nav aria-label="Load an example"><strong>Examples</strong></nav>
 <div class="layout">
-<div>
-<section>
+<section class="editor">
+<div class="row"><h2>Input</h2><small>Processed locally</small></div>
 <div class="pair">
 <label>Reference policy<textarea id="ref" maxlength="12000"></textarea></label>
 <label>AI answer<textarea id="answer" maxlength="6000"></textarea></label>
@@ -20,23 +23,23 @@
 <details><summary id="requiredTitle">Required facts</summary>
 <p>Select the facts this answer must include. Examples start with the receipt requirement.</p>
 <div id="facts"></div></details>
-<button id="run">Check claims →</button> <button id="clear">Clear</button>
+<div class="actions"><button id="run">Check claims &nbsp; ↗</button><button id="clear">Clear</button></div>
 </section>
 <section id="report" aria-live="polite"></section>
 </div>
 <aside>
 <section><span class="eyebrow">REVIEW GUIDE</span><h2>Questions to ask</h2>
 <div id="questions"></div><div id="reply" aria-live="polite"></div></section>
-<section><h3>How to read a verdict</h3>
+<section><div class="eyebrow">REFERENCE</div><h2>How to read a verdict</h2>
 <p><b class="supported">Supported</b> Matching policy language.</p>
 <p><b class="contradicted">Contradicted</b> Opposite wording or a changed policy term.</p>
 <p><b class="unsupported">Unsupported</b> No verified match. The claim may still be true.</p>
 <p><b class="unclear">Unclear</b> Conflicting evidence.</p>
 </section>
 </aside>
-</div>
 <footer>Rule-based checks can miss paraphrases and complex conditions. Review the quoted policy before relying on a verdict.</footer>
 </main>
+<script src="mesh.js"></script>
 <script src="checker.js"></script>
 <script src="app.js"></script>
 </html>

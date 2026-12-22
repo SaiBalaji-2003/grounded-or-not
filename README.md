@@ -2,7 +2,7 @@
 
 [Try the browser demo](https://saibalaji-2003.github.io/grounded-or-not/) or open index.html locally. Everything runs on your device.
 
-With Node.js 18 or newer, run all five examples with one command.
+With Node.js 18 or newer, run all seven examples with one command.
 
 ```sh
 node checker.js
