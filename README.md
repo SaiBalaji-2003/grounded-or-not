@@ -54,3 +54,7 @@ Coverage is separate from claim correctness. A reply can be accurate but incompl
 The checker compares each answer clause with each reference clause. This keeps evidence traceable and works best for short policies. It avoids splitting common conditional sentences and checks a small set of return phrases, negations, fees, percentages and return windows. It does not convert currencies or time units. A receipt and proof of purchase are deliberately distinct because a merchant might accept other documents.
 
 The tests include changes to a single condition, number, currency or negation. They are regression tests, not an estimate of accuracy on unseen support conversations. The first improvement I would measure is how often the checker incorrectly supports answers with dropped conditions.
+
+## Offline copy
+
+Run `node offline.js > grounded.html` to bundle the interface and checker into a single file. Open it in a browser without a server or network connection. Motion follows your device’s reduced motion preference.

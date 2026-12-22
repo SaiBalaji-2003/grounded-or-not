@@ -12,10 +12,12 @@ const examples = {
 
 function claims(text) {
   // Split conjunctions only when the right side looks like another clause.
-  const sentence = /(?<!\d)\.|\.(?!\d)|[!?;\n]+/
+  // Preserve decimal points without requiring regex lookbehind on older browsers.
+  const separated = text.replace(/\./g, (dot, i) =>
+    /\d/.test(text[i-1]) && /\d/.test(text[i+1]) ? dot : "\n")
   const joined = /,?\s+(?:but|and)\s+(?=(?:[\w’'-]+\s+){0,4}(?:is|are|can|may|will|must|includes?|takes?|costs?|arrives?|provides?)\b)/i
   const scoped = /\b(if|unless|except|only|when|provided|subject to|either|or)\b/i
-  return text.split(sentence)
+  return separated.split(/[!?;\n]+/)
     .flatMap(line => scoped.test(line) ? [line] : line.split(joined))
     .map(s => s.trim().replace(/^[-*•]\s+/, "")).filter(Boolean)
 }

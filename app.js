@@ -78,8 +78,9 @@ function render() {
   add(row, "button", "Export JSON ↓").onclick = () => download(report)
   add(output, "p", (results.length - issues.length) + " of " + results.length +
     " supported · " + issues.length + " to review")
-  for (const r of results) {
+  for (const [index, r] of results.entries()) {
     const article = add(output, "article")
+    article.style.setProperty("--delay", Math.min(400, 70 + index * 85) + "ms")
     add(article, "b", r.verdict, r.verdict)
     add(article, "strong", r.claim)
     add(article, "p", r.reason.charAt(0).toUpperCase() + r.reason.slice(1))
@@ -127,8 +128,14 @@ for (const [name, answer] of Object.entries(examples)) {
 ref.oninput = () => { deselect(); buildFacts(); resetReport() }
 input.oninput = () => { deselect(); resetReport() }
 $("#run").onclick = () => {
+  output.classList.remove("fresh")
   render()
-  if (matchMedia("(max-width: 880px)").matches) output.scrollIntoView({block:"start"})
+  const bounds = output.getBoundingClientRect()
+  output.classList.add("fresh")
+  if (bounds.top < 0 || bounds.top > innerHeight * .45) {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    output.scrollIntoView({block:"start", behavior: reduced ? "auto" : "smooth"})
+  }
 }
 $("#clear").onclick = () => {
   ref.value = input.value = ""
