@@ -31,3 +31,26 @@ A matching clause gives support. A difference in negation or the stated numeric 
 “Keep your proof of purchase” may be relevant to “A receipt is required” but the checker misses that connection. It also struggles with lists, abbreviations and conditions across sentences. Two different deadlines can be compatible when one is a stricter promise. Treat conflicts as review flags.
 
 I would start with a labeled set of paraphrases and near misses, then test whether adding domain synonyms improves coverage without accepting answers that omit conditions.
+
+## Reviewing an answer
+
+1. Choose **Mixed** to see the difference between a contradiction and a claim with no evidence. **Conditions** shows why omitting “unopened” matters.
+2. Open **Required facts** and select the policy clauses the customer needs. The sample cases preselect the receipt requirement. Editing the policy clears that selection.
+3. Check claims, then use **Questions to ask** for a review prompt based on the results. These are local templates. They make no model calls.
+4. Export JSON to retain the verdicts, quoted evidence and coverage report. Exports can include customer text. Keep them private.
+
+For programmatic use the third argument to audit is an array of clauses selected from the policy.
+
+~~~js
+const { audit, claims, policy, examples } = require("./checker")
+const required = claims(policy)
+console.log(audit(policy, examples.Mixed, required))
+~~~
+
+Coverage is separate from claim correctness. A reply can be accurate but incomplete. An unverified fact may be missing or phrased differently. If an answer contains both a correct and incorrect version of a fact, review both claim verdicts.
+
+## Design and evaluation
+
+The checker compares each answer clause with each reference clause. This keeps evidence traceable and works best for short policies. It avoids splitting common conditional sentences and checks a small set of return phrases, negations, fees, percentages and return windows. It does not convert currencies or time units. A receipt and proof of purchase are deliberately distinct because a merchant might accept other documents.
+
+The tests include changes to a single condition, number, currency or negation. They are regression tests, not an estimate of accuracy on unseen support conversations. The first improvement I would measure is how often the checker incorrectly supports answers with dropped conditions.

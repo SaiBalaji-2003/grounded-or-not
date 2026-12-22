@@ -2,82 +2,41 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grounded or not?</title>
-<style>
-*{box-sizing:border-box}
-body{background:#f6f6f0;color:#162f2c;font:16px/1.5 system-ui;margin:5vh auto;padding:0 5%;max-width:1080px}
-h1{font:normal clamp(42px,7vw,76px)/1.1 Georgia;margin:16px 0}
-small,label,strong{font-weight:650}
-small{letter-spacing:2px;color:#246554}
-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:22px 0 12px}
-textarea,button{font:inherit;border:1px solid #bac9c0;border-radius:9px;padding:9px 15px;color:inherit;background:white}
-textarea{display:block;width:100%;height:150px;font-weight:400;padding:16px;margin-top:7px;resize:vertical}
-button{cursor:pointer;margin:4px 3px 4px 0;font-size:14px}
-button:hover,button[aria-pressed=true]{background:#daeae3}
-#run{background:#155747;color:white;padding:12px 22px;font-weight:bold}
-article{border-top:1px solid #c8d2ca;padding:16px 0}
-b{display:inline-block;font-size:12px;text-transform:uppercase;padding:4px 9px;border-radius:5px;margin-right:12px;background:#ffe9b9;color:#774609}
-.supported{background:#d6eee0;color:#13583c}
-.contradicted{background:#ffded6;color:#913522}
-p{margin:7px 0 16px;color:#485f59}
-article p{margin:7px 0 0;font-size:15px}
-</style>
-<small>POLICY CHECKER</small>
-<h1>Grounded or not?</h1>
-<p>Check each claim against a policy. Try an example or paste your own text.</p>
-<nav aria-label="Examples"></nav>
+<title>Grounded or not? · Policy review</title>
+<link rel="stylesheet" href="style.css">
+<header><div><strong><i>✓</i> Grounded or not?</strong><a href="https://github.com/SaiBalaji-2003/grounded-or-not">View source ↗</a></div></header>
+<main>
+<p class="eyebrow">SUPPORT QUALITY / POLICY REVIEW</p>
+<h1>Check an AI answer</h1>
+<p>Find unsupported claims and missing requirements. Your text stays in this browser.</p>
+<nav aria-label="Load an example"><strong>Try a case</strong></nav>
+<div class="layout">
+<div>
 <section>
-<label>Reference policy<textarea id="ref"></textarea></label>
-<label>AI answer<textarea id="answer"></textarea></label>
+<div class="pair">
+<label>Reference policy<textarea id="ref" maxlength="12000"></textarea></label>
+<label>AI answer<textarea id="answer" maxlength="6000"></textarea></label>
+</div>
+<details><summary id="requiredTitle">Required facts</summary>
+<p>Select the facts this answer must include. Examples start with the receipt requirement.</p>
+<div id="facts"></div></details>
+<button id="run">Check claims →</button> <button id="clear">Clear</button>
 </section>
-<button id="run">Check claims →</button>
-<main aria-live="polite"></main>
-<p>Runs locally. Wording rules can miss paraphrases. Unsupported means no match was found.</p>
+<section id="report" aria-live="polite"></section>
+</div>
+<aside>
+<section><span class="eyebrow">REVIEW GUIDE</span><h2>Questions to ask</h2>
+<div id="questions"></div><div id="reply" aria-live="polite"></div></section>
+<section><h3>How to read a verdict</h3>
+<p><b class="supported">Supported</b> Matching policy language.</p>
+<p><b class="contradicted">Contradicted</b> Opposite wording or a changed policy term.</p>
+<p><b class="unsupported">Unsupported</b> No verified match. The claim may still be true.</p>
+<p><b class="unclear">Unclear</b> Conflicting evidence.</p>
+</section>
+</aside>
+</div>
+<footer>Rule-based checks can miss paraphrases and complex conditions. Review the quoted policy before relying on a verdict.</footer>
+</main>
 <script src="checker.js"></script>
-<script>
-const ref = document.querySelector("#ref")
-const input = document.querySelector("#answer")
-const output = document.querySelector("main")
-function render() {
-  output.replaceChildren()
-  const rows = check(ref.value, input.value)
-  if (!rows.length || !ref.value.trim()) {
-    output.textContent = "Enter both a policy and an answer."
-    return
-  }
-  const heading = document.createElement("h2")
-  heading.textContent = rows.length === 1 ? "1 claim" : rows.length + " claims"
-  output.append(heading)
-  for (const row of rows) {
-    const article = document.createElement("article")
-    const badge = document.createElement("b")
-    badge.className = badge.textContent = row.verdict
-    const title = document.createElement("strong")
-    title.textContent = row.claim
-    const detail = document.createElement("p")
-    detail.textContent = row.evidence.length ? "Policy · " + row.evidence.join(" / ") : "No matching policy clause found."
-    article.append(badge, title, detail)
-    output.append(article)
-  }
-}
-function clearSelection() {
-  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", "false"))
-  output.replaceChildren()
-}
-for (const [name, answer] of Object.entries(examples)) {
-  const button = document.createElement("button")
-  button.textContent = name
-  button.onclick = () => {
-    clearSelection()
-    button.setAttribute("aria-pressed", "true")
-    ref.value = policy
-    input.value = answer
-    render()
-  }
-  document.querySelector("nav").append(button)
-  if (name === "Mixed") button.click()
-}
-ref.oninput = input.oninput = clearSelection
-document.querySelector("#run").onclick = render
-</script>
+<script src="app.js"></script>
 </html>
